@@ -3,6 +3,7 @@ import { ArrowDown, Menu, X } from 'lucide-vue-next'
 
 const { locale, t } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
+const { trackEvent } = useTracking()
 
 const isMobileMenuOpen = ref(false)
 
@@ -45,6 +46,7 @@ function closeMobileMenu() {
           :key="link.href"
           :href="link.href"
           class="text-sm font-medium text-ink-muted transition-colors hover:text-ink"
+          @click="trackEvent('cta_click', { cta_name: link.href, cta_location: 'header_nav' })"
         >
           {{ link.label }}
         </a>
@@ -55,6 +57,7 @@ function closeMobileMenu() {
           :href="cvHref"
           download
           class="hidden items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-medium tracking-wide text-ink transition-colors hover:border-ink sm:inline-flex"
+          @click="trackEvent('cv_download', { file_name: cvHref, location: 'header_desktop' })"
         >
           <span>{{ t('nav.downloadCv') }}</span>
           <ArrowDown class="h-3.5 w-3.5" :stroke-width="1.5" />
@@ -63,6 +66,7 @@ function closeMobileMenu() {
         <NuxtLink
           :to="switchLocalePath(locale === 'en' ? 'pt' : 'en')"
           class="inline-flex items-center rounded-md border border-slate-200 bg-surface px-2.5 py-1.5 font-mono text-xs font-medium tracking-wide text-ink transition-colors hover:border-slate-300"
+          @click="trackEvent('locale_switch', { from_locale: locale, to_locale: locale === 'en' ? 'pt' : 'en' })"
         >
           {{ t('nav.localeSwitch') }}
         </NuxtLink>
@@ -90,7 +94,7 @@ function closeMobileMenu() {
           :key="link.href"
           :href="link.href"
           class="py-1 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
-          @click="closeMobileMenu"
+          @click="trackEvent('cta_click', { cta_name: link.href, cta_location: 'header_mobile' }); closeMobileMenu()"
         >
           {{ link.label }}
         </a>
@@ -98,7 +102,7 @@ function closeMobileMenu() {
           :href="cvHref"
           download
           class="mt-2 inline-flex w-fit items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-medium tracking-wide text-ink"
-          @click="closeMobileMenu"
+          @click="trackEvent('cv_download', { file_name: cvHref, location: 'header_mobile' }); closeMobileMenu()"
         >
           <span>{{ t('nav.downloadCv') }}</span>
           <ArrowDown class="h-3.5 w-3.5" :stroke-width="1.5" />

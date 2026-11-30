@@ -8,6 +8,7 @@ interface HeroMetric {
 }
 
 const { t, tm, rt } = useI18n()
+const { trackEvent } = useTracking()
 
 const metrics = computed<HeroMetric[]>(() => {
   const raw = tm('hero.metrics') as Array<{
@@ -57,6 +58,7 @@ const metrics = computed<HeroMetric[]>(() => {
           <a
             href="#contact"
             class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+            @click="trackEvent('cta_click', { cta_name: 'get_in_touch', cta_location: 'hero' })"
           >
             <span>{{ t('hero.ctaPrimary') }}</span>
             <ArrowUpRight class="h-4 w-4" :stroke-width="1.75" />
@@ -65,6 +67,7 @@ const metrics = computed<HeroMetric[]>(() => {
           <a
             href="#architecture"
             class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink"
+            @click="trackEvent('cta_click', { cta_name: 'explore_architecture', cta_location: 'hero' })"
           >
             <span>{{ t('hero.ctaSecondary') }}</span>
             <ArrowDown class="h-4 w-4" :stroke-width="1.75" />

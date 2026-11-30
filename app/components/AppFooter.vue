@@ -2,6 +2,7 @@
 import { ArrowUp, Check, Copy, Github, Linkedin, MessageCircle } from 'lucide-vue-next'
 
 const { t } = useI18n()
+const { trackEvent } = useTracking()
 
 const email = 'rafael@rafaelparana.me'
 const copied = ref(false)
@@ -9,6 +10,10 @@ let resetTimer: ReturnType<typeof setTimeout> | undefined
 
 async function copyEmail() {
   if (!import.meta.client) return
+  trackEvent('contact_click', {
+    contact_channel: 'email_copy',
+    destination: email,
+  })
   try {
     await navigator.clipboard.writeText(email)
     copied.value = true
@@ -75,6 +80,7 @@ onBeforeUnmount(() => {
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 text-base font-medium text-white transition-colors hover:text-emerald-200"
+            @click="trackEvent('contact_click', { contact_channel: 'whatsapp', destination: 'https://wa.me/5541998796809' })"
           >
             <MessageCircle class="h-4 w-4 text-emerald-300/80" :stroke-width="1.5" />
             <span>+55 41 99879-6809</span>
@@ -92,6 +98,7 @@ onBeforeUnmount(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 text-base font-medium text-white transition-colors hover:text-emerald-200"
+              @click="trackEvent('contact_click', { contact_channel: 'linkedin', destination: 'https://rparana.me/linkedin' })"
             >
               <Linkedin class="h-4 w-4 text-emerald-300/80" :stroke-width="1.5" />
               <span>LinkedIn</span>
@@ -101,6 +108,7 @@ onBeforeUnmount(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 text-base font-medium text-white transition-colors hover:text-emerald-200"
+              @click="trackEvent('contact_click', { contact_channel: 'github', destination: 'https://rparana.me/github' })"
             >
               <Github class="h-4 w-4 text-emerald-300/80" :stroke-width="1.5" />
               <span>GitHub</span>

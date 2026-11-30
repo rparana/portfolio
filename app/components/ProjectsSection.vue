@@ -2,6 +2,7 @@
 import { ArrowUpRight, ExternalLink, Github, X } from 'lucide-vue-next'
 
 const { locale, t } = useI18n()
+const { trackEvent } = useTracking()
 
 const projectCollection = computed(() =>
   locale.value === 'pt' ? 'projects_pt' : 'projects_en',
@@ -20,6 +21,10 @@ const drawerRef = ref<HTMLDialogElement | null>(null)
 function openDrawer(project: ProjectItem) {
   selectedProject.value = project
   drawerRef.value?.showModal()
+  trackEvent('project_drawer_open', {
+    project_title: project.title,
+    project_order: project.order,
+  })
 }
 
 function closeDrawer() {
@@ -197,6 +202,7 @@ onMounted(() => {
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 font-mono text-xs font-medium tracking-wider text-white transition-colors hover:bg-blue-700"
+            @click="trackEvent('project_link_click', { project_title: selectedProject.title, link_type: 'live_site', destination_url: selectedProject.liveUrl })"
           >
             <ExternalLink class="h-3.5 w-3.5" :stroke-width="1.75" />
             <span>{{ t('projects.liveSite') }}</span>
@@ -208,6 +214,7 @@ onMounted(() => {
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 rounded-md border border-slate-700 bg-slate-900 px-4 py-2 font-mono text-xs font-medium tracking-wider text-white transition-colors hover:border-slate-500"
+            @click="trackEvent('project_link_click', { project_title: selectedProject.title, link_type: 'source_code', destination_url: selectedProject.repoUrl })"
           >
             <Github class="h-3.5 w-3.5" :stroke-width="1.75" />
             <span>{{ t('projects.sourceCode') }}</span>
