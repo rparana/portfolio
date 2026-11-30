@@ -1,7 +1,7 @@
 ---
 role: Platform Engineering Tech Lead
 company: Questrade Financial Group
-period: MAI 2022 – ABR 2026
+period: MAR 2022 – ABR 2026
 current: false
 order: 2
 stack:
