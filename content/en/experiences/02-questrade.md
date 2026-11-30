@@ -2,6 +2,7 @@
 role: Platform Engineering Tech Lead
 company: Questrade Financial Group
 period: MAR 2022 – APR 2026
+note: Joined via Questrade acquisition of Vizir
 current: false
 order: 2
 stack:

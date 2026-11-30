@@ -45,6 +45,12 @@ const { data: experiences } = await useAsyncData(
             <p class="text-sm font-medium text-ink-muted">
               {{ exp.role }}
             </p>
+            <p
+              v-if="exp.note"
+              class="inline-block rounded border border-slate-200 bg-surface px-2 py-0.5 font-mono text-[11px] tracking-wide text-ink-muted"
+            >
+              {{ exp.note }}
+            </p>
           </div>
 
           <!-- Middle 37.5% & Right 37.5% (9 of 12 cols split 50/50) -->

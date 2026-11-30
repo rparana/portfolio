@@ -6,6 +6,7 @@ const experienceSchema = z.object({
   company: z.string(),
   period: z.string(),
   location: z.string().optional(),
+  note: z.string().optional(),
   current: z.boolean().default(false),
   order: z.number().int(),
   stack: z.array(z.string()).default([]),
