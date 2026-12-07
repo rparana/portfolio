@@ -1,9 +1,9 @@
 ---
 title: High-Concurrency Seat Reservation POC
 summary: Distributed seat-locking and real-time availability engine engineered to prevent double-booking under concurrent checkout spikes.
-year: '2025'
+year: '2026'
 featured: true
-order: 2
+order: 3
 stack:
   - Redis
   - MongoDB

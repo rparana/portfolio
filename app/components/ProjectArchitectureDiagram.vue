@@ -89,9 +89,109 @@ defineProps<{
       <text x="480" y="231" text-anchor="middle" fill="#94A3B8" font-size="8" font-family="JetBrains Mono, monospace">IAgentPlanner / Ollama</text>
     </svg>
 
-    <!-- 02: High-Concurrency Seat Reservation POC -->
+    <!-- 02: AutoPulse Telemetry Engine -->
     <svg
       v-else-if="order === 2"
+      viewBox="0 0 640 296"
+      class="h-auto w-full rounded-lg bg-[#0B1120]"
+      role="img"
+      :aria-label="`${title} — System Architecture`"
+    >
+      <defs>
+        <marker
+          id="arrow-cobalt-ap"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563EB" />
+        </marker>
+        <marker
+          id="arrow-emerald-ap"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+        </marker>
+      </defs>
+
+      <!-- Row 1: Fleet Simulator -> Mosquitto + Gateway -> Apache Kafka -->
+      <rect x="12" y="16" width="176" height="66" rx="6" fill="#1E293B" stroke="#2563EB" stroke-width="1.25" />
+      <text x="100" y="40" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="JetBrains Mono, monospace">Fleet Simulator</text>
+      <text x="100" y="57" text-anchor="middle" fill="#93C5FD" font-size="8.5" font-family="JetBrains Mono, monospace">Worker Threads</text>
+      <text x="100" y="71" text-anchor="middle" fill="#94A3B8" font-size="8" font-family="JetBrains Mono, monospace">MQTT / REST</text>
+
+      <line x1="188" y1="49" x2="214" y2="49" stroke="#2563EB" stroke-width="1.25" marker-end="url(#arrow-cobalt-ap)" />
+
+      <rect x="216" y="16" width="206" height="66" rx="6" fill="#1E293B" stroke="#2563EB" stroke-width="1.25" />
+      <text x="319" y="40" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="JetBrains Mono, monospace">Mosquitto + Gateway</text>
+      <text x="319" y="57" text-anchor="middle" fill="#93C5FD" font-size="8.5" font-family="JetBrains Mono, monospace">NestJS / Fastify + Zod</text>
+      <text x="319" y="71" text-anchor="middle" fill="#94A3B8" font-size="8" font-family="JetBrains Mono, monospace">Edge Ingestion</text>
+
+      <line x1="422" y1="49" x2="448" y2="49" stroke="#059669" stroke-width="1.25" marker-end="url(#arrow-emerald-ap)" />
+
+      <rect x="450" y="16" width="178" height="66" rx="6" fill="#1E293B" stroke="#059669" stroke-width="1.25" />
+      <text x="539" y="40" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="JetBrains Mono, monospace">Apache Kafka (KRaft)</text>
+      <text x="539" y="57" text-anchor="middle" fill="#6EE7B7" font-size="8.5" font-family="JetBrains Mono, monospace">vehicle-telemetry-raw</text>
+      <text x="539" y="71" text-anchor="middle" fill="#94A3B8" font-size="8" font-family="JetBrains Mono, monospace">Partition Key: VIN</text>
+
+      <!-- Spine from Kafka to Hot Path & Cold Path -->
+      <path
+        d="M 539 82 L 539 102 L 24 102 L 24 153 L 42 153"
+        fill="none"
+        stroke="#059669"
+        stroke-width="1.25"
+        stroke-dasharray="4 3"
+        marker-end="url(#arrow-emerald-ap)"
+      />
+      <path
+        d="M 24 153 L 24 246 L 42 246"
+        fill="none"
+        stroke="#2563EB"
+        stroke-width="1.25"
+        stroke-dasharray="4 3"
+        marker-end="url(#arrow-cobalt-ap)"
+      />
+
+      <!-- Branch A: Hot Path (emergency-group) -->
+      <rect x="44" y="120" width="182" height="66" rx="6" fill="#1E293B" stroke="#059669" stroke-width="1.25" />
+      <text x="135" y="144" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="JetBrains Mono, monospace">Telemetry Processor</text>
+      <text x="135" y="161" text-anchor="middle" fill="#6EE7B7" font-size="8.5" font-family="JetBrains Mono, monospace">Hot Path: emergency-group</text>
+
+      <line x1="226" y1="153" x2="246" y2="153" stroke="#059669" stroke-width="1.25" marker-end="url(#arrow-emerald-ap)" />
+
+      <rect x="248" y="120" width="174" height="66" rx="6" fill="#1E293B" stroke="#059669" stroke-width="1.25" />
+      <text x="335" y="144" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="JetBrains Mono, monospace">Redis SETNX + Pub/Sub</text>
+      <text x="335" y="161" text-anchor="middle" fill="#6EE7B7" font-size="8.5" font-family="JetBrains Mono, monospace">Idempotent &lt;1s Alert</text>
+
+      <line x1="422" y1="153" x2="442" y2="153" stroke="#059669" stroke-width="1.25" marker-end="url(#arrow-emerald-ap)" />
+
+      <rect x="444" y="120" width="184" height="66" rx="6" fill="#1E293B" stroke="#059669" stroke-width="1.25" />
+      <text x="536" y="144" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="JetBrains Mono, monospace">Ops Dashboard</text>
+      <text x="536" y="161" text-anchor="middle" fill="#6EE7B7" font-size="8.5" font-family="JetBrains Mono, monospace">React Realtime Alerts</text>
+
+      <!-- Branch B: Cold Path (storage-group) -->
+      <rect x="44" y="212" width="264" height="68" rx="6" fill="#1E293B" stroke="#2563EB" stroke-width="1.25" />
+      <text x="176" y="237" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="JetBrains Mono, monospace">Micro-Batcher (storage-group)</text>
+      <text x="176" y="255" text-anchor="middle" fill="#93C5FD" font-size="8.5" font-family="JetBrains Mono, monospace">Cold Path: 500 msg / 2s</text>
+
+      <line x1="308" y1="246" x2="334" y2="246" stroke="#2563EB" stroke-width="1.25" marker-end="url(#arrow-cobalt-ap)" />
+
+      <rect x="336" y="212" width="292" height="68" rx="6" fill="#1E293B" stroke="#2563EB" stroke-width="1.25" />
+      <text x="482" y="237" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="JetBrains Mono, monospace">TimescaleDB + Redis</text>
+      <text x="482" y="255" text-anchor="middle" fill="#93C5FD" font-size="8.5" font-family="JetBrains Mono, monospace">Bulk Insert (-95% I/O) + Digital Twin</text>
+    </svg>
+
+    <!-- 03: High-Concurrency Seat Reservation POC -->
+    <svg
+      v-else-if="order === 3"
       viewBox="0 0 640 210"
       class="h-auto w-full"
       role="img"
@@ -161,9 +261,9 @@ defineProps<{
       <text x="497" y="176" text-anchor="middle" fill="#60A5FA" font-size="9" font-family="JetBrains Mono, monospace">Real-Time State Broadcast</text>
     </svg>
 
-    <!-- 03: jogosdeairsoft.com.br -->
+    <!-- 04: jogosdeairsoft.com.br -->
     <svg
-      v-else-if="order === 3"
+      v-else-if="order === 4"
       viewBox="0 0 640 210"
       class="h-auto w-full"
       role="img"
@@ -233,7 +333,7 @@ defineProps<{
       <text x="512" y="176" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="JetBrains Mono, monospace">Events, Fields &amp; Rules</text>
     </svg>
 
-    <!-- 04: ProntoOrcei & MostruárioApp -->
+    <!-- 05: ProntoOrcei & MostruárioApp -->
     <svg
       v-else
       viewBox="0 0 640 120"
