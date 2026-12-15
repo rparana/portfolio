@@ -63,13 +63,25 @@ function closeMobileMenu() {
           <ArrowDown class="h-3.5 w-3.5" :stroke-width="1.5" />
         </a>
 
-        <NuxtLink
-          :to="switchLocalePath(locale === 'en' ? 'pt' : 'en')"
-          class="inline-flex items-center rounded-md border border-slate-200 bg-surface px-2.5 py-1.5 font-mono text-xs font-medium tracking-wide text-ink transition-colors hover:border-slate-300"
-          @click="trackEvent('locale_switch', { from_locale: locale, to_locale: locale === 'en' ? 'pt' : 'en' })"
+        <div
+          role="group"
+          aria-label="Language"
+          class="inline-flex items-center rounded-md border border-slate-200 bg-surface p-0.5 font-mono text-xs tracking-wide"
         >
-          {{ t('nav.localeSwitch') }}
-        </NuxtLink>
+          <NuxtLink
+            v-for="lang in (['pt', 'en'] as const)"
+            :key="lang"
+            :to="switchLocalePath(lang)"
+            :aria-current="locale === lang ? 'true' : undefined"
+            class="rounded-[4px] px-2 py-1 transition-all"
+            :class="locale === lang
+              ? 'bg-white font-semibold text-ink shadow-xs'
+              : 'font-medium text-ink-muted hover:text-ink'"
+            @click="locale !== lang && trackEvent('locale_switch', { from_locale: locale, to_locale: lang })"
+          >
+            {{ lang.toUpperCase() }}
+          </NuxtLink>
+        </div>
 
         <button
           type="button"
